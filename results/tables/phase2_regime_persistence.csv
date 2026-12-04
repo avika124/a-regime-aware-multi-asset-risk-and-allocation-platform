@@ -1,0 +1,10 @@
+regime,share_of_days,spells_per_year,median_spell_days,longest_spell_days,model
+0,0.68403,6.13232,8,346,Gaussian
+1,0.31597,6.13232,5,253,Gaussian
+0,0.60076,4.88669,7.5,348,Fat tails
+1,0.39924,4.88669,4,306,Fat tails
+0,0.325856,5.31787,6,307,"Fat tails, 3 regimes"
+1,0.465779,9.10266,3,90,"Fat tails, 3 regimes"
+2,0.208365,3.8327,3,233,"Fat tails, 3 regimes"
+0,0.689354,4.88669,6.5,393,"Fat tails, macro inputs"
+1,0.310646,4.88669,4.5,215,"Fat tails, macro inputs"

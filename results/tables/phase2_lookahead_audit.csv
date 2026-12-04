@@ -1,0 +1,22 @@
+strategy,cut,decisions,max_difference,passed
+"60/40 HMM regime, fat tails",2009-06-15,1120,0,True
+"60/40 HMM regime, fat tails",2016-02-01,2789,0,True
+"60/40 HMM regime, fat tails",2022-09-30,4468,0,True
+"60/40 HMM regime, fat tails, 3 regimes",2009-06-15,1120,0,True
+"60/40 HMM regime, fat tails, 3 regimes",2016-02-01,2789,0,True
+"60/40 HMM regime, fat tails, 3 regimes",2022-09-30,4468,0,True
+"60/40 HMM regime, fat tails, macro inputs",2009-06-15,1120,0,True
+"60/40 HMM regime, fat tails, macro inputs",2016-02-01,2789,0,True
+"60/40 HMM regime, fat tails, macro inputs",2022-09-30,4468,0,True
+Risk parity,2009-06-15,49,0,True
+Risk parity,2016-02-01,129,0,True
+Risk parity,2022-09-30,208,0,True
+"Risk parity, volatility target",2009-06-15,1017,0,True
+"Risk parity, volatility target",2016-02-01,2686,0,True
+"Risk parity, volatility target",2022-09-30,4365,0,True
+"Risk parity, regime-aware",2009-06-15,975,0,True
+"Risk parity, regime-aware",2016-02-01,2644,0,True
+"Risk parity, regime-aware",2022-09-30,4323,0,True
+"Risk parity, regime-aware, macro inputs",2009-06-15,975,0,True
+"Risk parity, regime-aware, macro inputs",2016-02-01,2644,0,True
+"Risk parity, regime-aware, macro inputs",2022-09-30,4323,0,True

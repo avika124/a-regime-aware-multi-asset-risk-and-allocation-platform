@@ -1,36 +1,36 @@
 episode,start,end,strategy,total_return,max_drawdown
 Global financial crisis,2007-10-09,2009-03-09,US equities,-0.547674,-0.551894
-Global financial crisis,2007-10-09,2009-03-09,60/40,-0.319638,-0.322928
-Global financial crisis,2007-10-09,2009-03-09,Equal weight,-0.253033,-0.279705
-Global financial crisis,2007-10-09,2009-03-09,Inverse volatility,-0.0820644,-0.171896
-Global financial crisis,2007-10-09,2009-03-09,Trend following,0.0349413,-0.0637298
+Global financial crisis,2007-10-09,2009-03-09,60/40,-0.319638,-0.322929
+Global financial crisis,2007-10-09,2009-03-09,Equal weight,-0.253034,-0.279706
+Global financial crisis,2007-10-09,2009-03-09,Inverse volatility,-0.0820647,-0.171896
+Global financial crisis,2007-10-09,2009-03-09,Trend following,0.0349407,-0.06373
 Global financial crisis,2007-10-09,2009-03-09,60/40 volatility target,-0.190785,-0.194433
 Global financial crisis,2007-10-09,2009-03-09,60/40 HMM regime,-0.179816,-0.183291
-Euro crisis and US downgrade,2011-04-29,2011-10-03,US equities,-0.184141,-0.186055
-Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40,-0.0641335,-0.0840459
-Euro crisis and US downgrade,2011-04-29,2011-10-03,Equal weight,-0.0184867,-0.0526825
-Euro crisis and US downgrade,2011-04-29,2011-10-03,Inverse volatility,0.0274885,-0.0280458
-Euro crisis and US downgrade,2011-04-29,2011-10-03,Trend following,0.0252793,-0.0359131
-Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 volatility target,-0.0610352,-0.078723
-Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 HMM regime,-0.0405488,-0.0512081
+Euro crisis and US downgrade,2011-04-29,2011-10-03,US equities,-0.184141,-0.186054
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40,-0.0641333,-0.0840457
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Equal weight,-0.0184866,-0.0526824
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Inverse volatility,0.0274889,-0.0280455
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Trend following,0.0252791,-0.035913
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 volatility target,-0.0610351,-0.0787228
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 HMM regime,-0.040549,-0.0512078
 Q4 2018 selloff,2018-09-20,2018-12-24,US equities,-0.186953,-0.193489
 Q4 2018 selloff,2018-09-20,2018-12-24,60/40,-0.102042,-0.106455
-Q4 2018 selloff,2018-09-20,2018-12-24,Equal weight,-0.0463791,-0.0519153
-Q4 2018 selloff,2018-09-20,2018-12-24,Inverse volatility,-0.0153949,-0.0270096
-Q4 2018 selloff,2018-09-20,2018-12-24,Trend following,-0.0347669,-0.0378442
-Q4 2018 selloff,2018-09-20,2018-12-24,60/40 volatility target,-0.0914922,-0.0960695
-Q4 2018 selloff,2018-09-20,2018-12-24,60/40 HMM regime,-0.0761128,-0.0806914
-Covid crash,2020-02-19,2020-03-23,US equities,-0.334004,-0.337173
+Q4 2018 selloff,2018-09-20,2018-12-24,Equal weight,-0.0463789,-0.051915
+Q4 2018 selloff,2018-09-20,2018-12-24,Inverse volatility,-0.0153944,-0.0270093
+Q4 2018 selloff,2018-09-20,2018-12-24,Trend following,-0.0347668,-0.037844
+Q4 2018 selloff,2018-09-20,2018-12-24,60/40 volatility target,-0.0914921,-0.0960694
+Q4 2018 selloff,2018-09-20,2018-12-24,60/40 HMM regime,-0.0761125,-0.080691
+Covid crash,2020-02-19,2020-03-23,US equities,-0.334003,-0.337173
 Covid crash,2020-02-19,2020-03-23,60/40,-0.185583,-0.187875
 Covid crash,2020-02-19,2020-03-23,Equal weight,-0.156941,-0.180691
 Covid crash,2020-02-19,2020-03-23,Inverse volatility,-0.11597,-0.15756
 Covid crash,2020-02-19,2020-03-23,Trend following,-0.121023,-0.147507
-Covid crash,2020-02-19,2020-03-23,60/40 volatility target,-0.10188,-0.104394
+Covid crash,2020-02-19,2020-03-23,60/40 volatility target,-0.10188,-0.104393
 Covid crash,2020-02-19,2020-03-23,60/40 HMM regime,-0.100342,-0.102722
 2022 rate shock,2022-01-03,2022-10-14,US equities,-0.238313,-0.244964
 2022 rate shock,2022-01-03,2022-10-14,60/40,-0.209143,-0.209143
 2022 rate shock,2022-01-03,2022-10-14,Equal weight,-0.238154,-0.238154
 2022 rate shock,2022-01-03,2022-10-14,Inverse volatility,-0.225713,-0.225713
-2022 rate shock,2022-01-03,2022-10-14,Trend following,-0.0634347,-0.070729
+2022 rate shock,2022-01-03,2022-10-14,Trend following,-0.0634346,-0.0707288
 2022 rate shock,2022-01-03,2022-10-14,60/40 volatility target,-0.163632,-0.163998
 2022 rate shock,2022-01-03,2022-10-14,60/40 HMM regime,-0.13509,-0.13509

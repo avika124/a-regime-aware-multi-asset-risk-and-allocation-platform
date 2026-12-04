@@ -1,0 +1,40 @@
+trial,sharpe,prob_above_zero,deflated_sharpe
+60/40 volatility target | Volatility target: 8%,0.722466,0.999452,0.994258
+60/40 volatility target | Cost per unit traded: 0 bps,0.722285,0.99946,0.99431
+60/40 volatility target | No-trade band: 0%,0.72007,0.999441,0.994148
+60/40 volatility target,0.715941,0.999403,0.993829
+60/40 volatility target | Execution lag: 0 sessions,0.715235,0.999395,0.993764
+60/40 volatility target | Cost per unit traded: 10 bps,0.709594,0.999341,0.993312
+60/40 volatility target | Volatility target: 12%,0.708616,0.999338,0.993277
+60/40 volatility target | No-trade band: 10%,0.706525,0.999304,0.993023
+60/40 volatility target | Execution lag: 2 sessions,0.704776,0.999286,0.992878
+60/40 volatility target | Cost per unit traded: 25 bps,0.690543,0.999115,0.991525
+60/40 HMM regime | Cost per unit traded: 0 bps,0.668842,0.998784,0.989056
+60/40 HMM regime | Execution lag: 0 sessions,0.666569,0.998757,0.988839
+"60/40 HMM regime, fat tails, 3 regimes",0.654894,0.998469,0.986921
+60/40 HMM regime | Regime model: 3 regimes,0.650286,0.998348,0.986131
+60/40 HMM regime | No-trade band: 10%,0.647888,0.998328,0.985936
+"60/40 HMM regime, fat tails",0.635524,0.998033,0.983957
+60/40 HMM regime | Regime model: trained from 1990,0.629344,0.997837,0.982733
+60/40 HMM regime | No-trade band: 0%,0.626593,0.997777,0.982319
+60/40 | Execution lag: 0 sessions,0.623249,0.997735,0.981948
+"Risk parity, volatility target",0.622989,0.997571,0.981189
+"60/40 HMM regime, fat tails, macro inputs",0.622875,0.997667,0.981616
+60/40 HMM regime | Regime model: refit every 3 months,0.621601,0.997599,0.981237
+60/40 | Cost per unit traded: 0 bps,0.62109,0.997665,0.981513
+60/40,0.620012,0.99763,0.98129
+60/40 | Cost per unit traded: 10 bps,0.618934,0.997593,0.981065
+60/40 | Execution lag: 2 sessions,0.618376,0.997578,0.980965
+60/40 | Cost per unit traded: 25 bps,0.615699,0.997481,0.980376
+Risk parity,0.614705,0.997425,0.98007
+60/40 HMM regime,0.614252,0.997333,0.979636
+60/40 HMM regime | Regime model: projected 1 session,0.610602,0.997191,0.978798
+60/40 HMM regime | Execution lag: 2 sessions,0.6095,0.99715,0.978554
+Inverse volatility,0.585552,0.996119,0.972613
+60/40 HMM regime | Cost per unit traded: 10 bps,0.559643,0.99446,0.964055
+US equities,0.543923,0.993407,0.958662
+Trend following,0.542455,0.99281,0.956519
+Equal weight,0.537951,0.992874,0.956155
+"Risk parity, regime-aware, macro inputs",0.479136,0.985308,0.924604
+"Risk parity, regime-aware",0.452654,0.98028,0.906149
+60/40 HMM regime | Cost per unit traded: 25 bps,0.395794,0.964076,0.855026

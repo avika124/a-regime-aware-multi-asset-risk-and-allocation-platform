@@ -1,6 +1,24 @@
 {
+  "BAA10Y": {
+    "fetched_at": "2026-12-04T17:15:24Z",
+    "first": "1986-01-02",
+    "last": "2026-11-30",
+    "rows": 10673,
+    "sha256": "72bb453b4d9472d166db272766ab783c892ca3beaf1926c863b6e3cbb5a27292",
+    "source": "fred",
+    "symbol": "BAA10Y"
+  },
+  "DGS10": {
+    "fetched_at": "2026-12-04T17:15:23Z",
+    "first": "1962-01-02",
+    "last": "2026-11-30",
+    "rows": 16935,
+    "sha256": "29732b7e772145c174fc1099d2b4410c820ef2781398a9a5de4a934cfd22641c",
+    "source": "fred",
+    "symbol": "DGS10"
+  },
   "DTB3": {
-    "fetched_at": "2026-12-04T16:42:48Z",
+    "fetched_at": "2026-12-04T17:15:25Z",
     "first": "1954-01-04",
     "last": "2026-11-30",
     "rows": 19021,
@@ -9,16 +27,16 @@
     "symbol": "DTB3"
   },
   "EFA": {
-    "fetched_at": "2026-12-04T16:42:41Z",
+    "fetched_at": "2026-12-04T17:15:17Z",
     "first": "2001-08-27",
     "last": "2026-11-30",
     "rows": 6352,
-    "sha256": "9e377ed53fdfdf2be974fd417ae13ca001202558a3bf833a3d0c6fde40b276f5",
+    "sha256": "692720766b3c1b555505a8a13def152e6db8d062cbb9b49461c2143377822db2",
     "source": "yahoo",
     "symbol": "EFA"
   },
   "GLD": {
-    "fetched_at": "2026-12-04T16:42:44Z",
+    "fetched_at": "2026-12-04T17:15:21Z",
     "first": "2004-11-18",
     "last": "2026-11-30",
     "rows": 5542,
@@ -27,25 +45,25 @@
     "symbol": "GLD"
   },
   "IEF": {
-    "fetched_at": "2026-12-04T16:42:42Z",
+    "fetched_at": "2026-12-04T17:15:18Z",
     "first": "2002-07-30",
     "last": "2026-11-30",
     "rows": 6124,
-    "sha256": "a74a918e1115d779cc59f30e4d9e30f74c8dcef03352e3b8236c3d8b448bb290",
+    "sha256": "867954a5415a0e51e587c10bcf44fabad1a53579edf8174a8c132c70c248334e",
     "source": "yahoo",
     "symbol": "IEF"
   },
   "LQD": {
-    "fetched_at": "2026-12-04T16:42:43Z",
+    "fetched_at": "2026-12-04T17:15:20Z",
     "first": "2002-07-30",
     "last": "2026-11-30",
     "rows": 6124,
-    "sha256": "a18590c2e66fc886ae8c080ae0fc8fc4e30453b5a7b337d4fe31bb8d86f74566",
+    "sha256": "db4a4a382c2c671263f1cb3d9ed1653771b2119710e2bfa1596b28367720f2d8",
     "source": "yahoo",
     "symbol": "LQD"
   },
   "SPX": {
-    "fetched_at": "2026-12-04T16:42:47Z",
+    "fetched_at": "2026-12-04T17:15:23Z",
     "first": "1927-12-30",
     "last": "2026-11-30",
     "rows": 24846,
@@ -54,29 +72,29 @@
     "symbol": "^GSPC"
   },
   "SPY": {
-    "fetched_at": "2026-12-04T16:42:40Z",
+    "fetched_at": "2026-12-04T17:15:16Z",
     "first": "1993-01-29",
     "last": "2026-11-30",
     "rows": 8517,
-    "sha256": "f334bcc0201aaa14f2f68f20b40c5a26d0bf3ffb9ddc486c91b7d0d73811ebc6",
+    "sha256": "ab0bda88ab51789e4fb0104191f2d13daad7ef486222c78e9abbe70b69178cd9",
     "source": "yahoo",
     "symbol": "SPY"
   },
   "TLT": {
-    "fetched_at": "2026-12-04T16:42:43Z",
+    "fetched_at": "2026-12-04T17:15:20Z",
     "first": "2002-07-30",
     "last": "2026-11-30",
     "rows": 6124,
-    "sha256": "602e4ba61a2d473ee896bc81a205446180eb6dd7aa6a692a98e3f6cada9a68d4",
+    "sha256": "da7dbd811e422b245a969ae8c88911c2fe0343d79cd17164bd0bb2581cf47a76",
     "source": "yahoo",
     "symbol": "TLT"
   },
   "VNQ": {
-    "fetched_at": "2026-12-04T16:42:45Z",
+    "fetched_at": "2026-12-04T17:15:22Z",
     "first": "2004-09-29",
     "last": "2026-11-30",
     "rows": 5578,
-    "sha256": "3d9dee25d2ee3fdf3a0b44afb632c3ea2d600755994b1f6160e08e03a828257b",
+    "sha256": "79c05204ec46217d86357ad3ee96cb721ec874f7dde456b23684899d2c918ac3",
     "source": "yahoo",
     "symbol": "VNQ"
   }

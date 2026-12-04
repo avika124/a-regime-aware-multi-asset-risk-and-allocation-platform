@@ -1,0 +1,8 @@
+a,b,difference,low,high,p_value
+"60/40 HMM regime, fat tails",60/40 HMM regime,0.0212721,-0.036128,0.0833022,0.4508
+"60/40 HMM regime, fat tails",60/40 volatility target,-0.0804162,-0.200419,0.0444664,0.2148
+"60/40 HMM regime, fat tails, macro inputs",60/40 volatility target,-0.0930659,-0.208896,0.027617,0.1372
+"Risk parity, volatility target",Risk parity,0.00828384,-0.11266,0.129939,0.8968
+"Risk parity, regime-aware","Risk parity, volatility target",-0.170336,-0.313615,-0.0160998,0.0332
+"Risk parity, regime-aware, macro inputs","Risk parity, volatility target",-0.143854,-0.284897,0.0134741,0.0708
+"Risk parity, volatility target",60/40 volatility target,-0.0929514,-0.444118,0.255195,0.586

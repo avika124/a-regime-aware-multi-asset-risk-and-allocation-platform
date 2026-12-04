@@ -1,0 +1,5 @@
+forecast,qlike,rmse_vol_points,correlation,mean_forecast_vol,qlike_vs_best
+EWMA,-9.46808,7.17405,0.462847,0.102064,0
+"Regime, fat tails, macro inputs",-9.32515,8.07026,0.304775,0.108397,0.14293
+"Regime, fat tails",-9.3164,7.96131,0.285173,0.104322,0.15168
+Long-run average,-9.06142,8.44435,0.0495624,0.105001,0.406657

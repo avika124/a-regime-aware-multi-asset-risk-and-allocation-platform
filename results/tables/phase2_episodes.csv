@@ -1,0 +1,71 @@
+episode,start,end,strategy,total_return,max_drawdown
+Global financial crisis,2007-10-09,2009-03-09,US equities,-0.547674,-0.551894
+Global financial crisis,2007-10-09,2009-03-09,60/40,-0.319638,-0.322929
+Global financial crisis,2007-10-09,2009-03-09,Equal weight,-0.253034,-0.279706
+Global financial crisis,2007-10-09,2009-03-09,Inverse volatility,-0.0820647,-0.171896
+Global financial crisis,2007-10-09,2009-03-09,Trend following,0.0349407,-0.06373
+Global financial crisis,2007-10-09,2009-03-09,60/40 volatility target,-0.190785,-0.194433
+Global financial crisis,2007-10-09,2009-03-09,60/40 HMM regime,-0.179816,-0.183291
+Global financial crisis,2007-10-09,2009-03-09,"60/40 HMM regime, fat tails",-0.168858,-0.171948
+Global financial crisis,2007-10-09,2009-03-09,"60/40 HMM regime, fat tails, 3 regimes",-0.117206,-0.120284
+Global financial crisis,2007-10-09,2009-03-09,"60/40 HMM regime, fat tails, macro inputs",-0.233112,-0.236392
+Global financial crisis,2007-10-09,2009-03-09,Risk parity,-0.0545371,-0.161752
+Global financial crisis,2007-10-09,2009-03-09,"Risk parity, volatility target",-0.0455533,-0.134028
+Global financial crisis,2007-10-09,2009-03-09,"Risk parity, regime-aware",-0.0561928,-0.141405
+Global financial crisis,2007-10-09,2009-03-09,"Risk parity, regime-aware, macro inputs",-0.0689389,-0.145751
+Euro crisis and US downgrade,2011-04-29,2011-10-03,US equities,-0.184141,-0.186054
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40,-0.0641333,-0.0840457
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Equal weight,-0.0184866,-0.0526824
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Inverse volatility,0.0274889,-0.0280455
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Trend following,0.0252791,-0.035913
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 volatility target,-0.0610351,-0.0787228
+Euro crisis and US downgrade,2011-04-29,2011-10-03,60/40 HMM regime,-0.040549,-0.0512078
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"60/40 HMM regime, fat tails",-0.0378077,-0.04799
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"60/40 HMM regime, fat tails, 3 regimes",-0.0336723,-0.0405585
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"60/40 HMM regime, fat tails, macro inputs",-0.0400004,-0.0509995
+Euro crisis and US downgrade,2011-04-29,2011-10-03,Risk parity,0.0354589,-0.028194
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"Risk parity, volatility target",0.031988,-0.0234948
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"Risk parity, regime-aware",0.0506729,-0.0162602
+Euro crisis and US downgrade,2011-04-29,2011-10-03,"Risk parity, regime-aware, macro inputs",0.0480711,-0.0160885
+Q4 2018 selloff,2018-09-20,2018-12-24,US equities,-0.186953,-0.193489
+Q4 2018 selloff,2018-09-20,2018-12-24,60/40,-0.102042,-0.106455
+Q4 2018 selloff,2018-09-20,2018-12-24,Equal weight,-0.0463789,-0.051915
+Q4 2018 selloff,2018-09-20,2018-12-24,Inverse volatility,-0.0153944,-0.0270093
+Q4 2018 selloff,2018-09-20,2018-12-24,Trend following,-0.0347668,-0.037844
+Q4 2018 selloff,2018-09-20,2018-12-24,60/40 volatility target,-0.0914921,-0.0960694
+Q4 2018 selloff,2018-09-20,2018-12-24,60/40 HMM regime,-0.0761125,-0.080691
+Q4 2018 selloff,2018-09-20,2018-12-24,"60/40 HMM regime, fat tails",-0.06785,-0.0723013
+Q4 2018 selloff,2018-09-20,2018-12-24,"60/40 HMM regime, fat tails, 3 regimes",-0.0594883,-0.0639401
+Q4 2018 selloff,2018-09-20,2018-12-24,"60/40 HMM regime, fat tails, macro inputs",-0.0683295,-0.072743
+Q4 2018 selloff,2018-09-20,2018-12-24,Risk parity,-0.0160899,-0.0283202
+Q4 2018 selloff,2018-09-20,2018-12-24,"Risk parity, volatility target",-0.0160899,-0.0283202
+Q4 2018 selloff,2018-09-20,2018-12-24,"Risk parity, regime-aware",-0.0159457,-0.0286678
+Q4 2018 selloff,2018-09-20,2018-12-24,"Risk parity, regime-aware, macro inputs",-0.0135597,-0.0276725
+Covid crash,2020-02-19,2020-03-23,US equities,-0.334003,-0.337173
+Covid crash,2020-02-19,2020-03-23,60/40,-0.185583,-0.187875
+Covid crash,2020-02-19,2020-03-23,Equal weight,-0.156941,-0.180691
+Covid crash,2020-02-19,2020-03-23,Inverse volatility,-0.11597,-0.15756
+Covid crash,2020-02-19,2020-03-23,Trend following,-0.121023,-0.147507
+Covid crash,2020-02-19,2020-03-23,60/40 volatility target,-0.10188,-0.104393
+Covid crash,2020-02-19,2020-03-23,60/40 HMM regime,-0.100342,-0.102722
+Covid crash,2020-02-19,2020-03-23,"60/40 HMM regime, fat tails",-0.10736,-0.109706
+Covid crash,2020-02-19,2020-03-23,"60/40 HMM regime, fat tails, 3 regimes",-0.0738532,-0.0756089
+Covid crash,2020-02-19,2020-03-23,"60/40 HMM regime, fat tails, macro inputs",-0.117549,-0.119865
+Covid crash,2020-02-19,2020-03-23,Risk parity,-0.102874,-0.14458
+Covid crash,2020-02-19,2020-03-23,"Risk parity, volatility target",-0.0823374,-0.0982083
+Covid crash,2020-02-19,2020-03-23,"Risk parity, regime-aware",-0.0563649,-0.100349
+Covid crash,2020-02-19,2020-03-23,"Risk parity, regime-aware, macro inputs",-0.0457118,-0.0901348
+2022 rate shock,2022-01-03,2022-10-14,US equities,-0.238313,-0.244964
+2022 rate shock,2022-01-03,2022-10-14,60/40,-0.209143,-0.209143
+2022 rate shock,2022-01-03,2022-10-14,Equal weight,-0.238154,-0.238154
+2022 rate shock,2022-01-03,2022-10-14,Inverse volatility,-0.225713,-0.225713
+2022 rate shock,2022-01-03,2022-10-14,Trend following,-0.0634346,-0.0707288
+2022 rate shock,2022-01-03,2022-10-14,60/40 volatility target,-0.163632,-0.163998
+2022 rate shock,2022-01-03,2022-10-14,60/40 HMM regime,-0.13509,-0.13509
+2022 rate shock,2022-01-03,2022-10-14,"60/40 HMM regime, fat tails",-0.120851,-0.120851
+2022 rate shock,2022-01-03,2022-10-14,"60/40 HMM regime, fat tails, 3 regimes",-0.0904435,-0.0904435
+2022 rate shock,2022-01-03,2022-10-14,"60/40 HMM regime, fat tails, macro inputs",-0.146917,-0.146917
+2022 rate shock,2022-01-03,2022-10-14,Risk parity,-0.222974,-0.222974
+2022 rate shock,2022-01-03,2022-10-14,"Risk parity, volatility target",-0.153095,-0.153095
+2022 rate shock,2022-01-03,2022-10-14,"Risk parity, regime-aware",-0.165475,-0.165475
+2022 rate shock,2022-01-03,2022-10-14,"Risk parity, regime-aware, macro inputs",-0.168517,-0.168517
