@@ -1,0 +1,51 @@
+# Base run. Every number that shapes a result lives here.
+
+data:
+  dir: data
+  end: "2026-11-30"
+  calendar: SPY
+  assets:
+    SPY: {source: yahoo, symbol: SPY, label: US equities}
+    EFA: {source: yahoo, symbol: EFA, label: Developed ex-US equities}
+    IEF: {source: yahoo, symbol: IEF, label: 7-10 year Treasuries}
+    TLT: {source: yahoo, symbol: TLT, label: 20+ year Treasuries}
+    LQD: {source: yahoo, symbol: LQD, label: Investment grade credit}
+    GLD: {source: yahoo, symbol: GLD, label: Gold}
+    VNQ: {source: yahoo, symbol: VNQ, label: US real estate}
+  cash: {name: DTB3, source: fred, symbol: DTB3, lag: 1}
+  history:
+    # Long price history used only to fit the regime model.
+    SPX: {source: yahoo, symbol: "^GSPC", column: close}
+
+backtest:
+  start: "2006-01-03"
+  end: "2026-11-30"
+  cost_bps: 5        # charged on every unit of weight traded
+  lag: 1             # sessions between a decision and its execution
+
+regime:
+  series: SPX
+  train_start: "1960-01-01"
+  states: 2
+  first_refit: "2005-01-01"
+  refit_months: 12
+  horizon: 2         # sessions ahead the regime is projected
+
+strategies:
+  base_mix: {SPY: 0.6, IEF: 0.4}
+  band: 0.05                 # daily overlays trade only past this much weight
+  vol_target: {target: 0.10, decay: 0.94}
+  inverse_vol: {lookback: 63}
+  trend: {lookback: 200}
+
+bootstrap:
+  block: 63
+  reps: 5000
+  seed: 7
+
+episodes:
+  Global financial crisis: ["2007-10-09", "2009-03-09"]
+  Euro crisis and US downgrade: ["2011-04-29", "2011-10-03"]
+  Q4 2018 selloff: ["2018-09-20", "2018-12-24"]
+  Covid crash: ["2020-02-19", "2020-03-23"]
+  2022 rate shock: ["2022-01-03", "2022-10-14"]
