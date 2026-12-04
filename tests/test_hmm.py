@@ -17,7 +17,7 @@ def two_state():
 
 def brute_force(x, params):
     """Likelihood and posteriors by summing over every regime path."""
-    log_b = hmm.log_emission(x, params.means, params.covs)
+    log_b = hmm.log_emission(x, params.means, params.covs, params.dof)
     n, k = log_b.shape
     total = 0.0
     marginal = np.zeros((n, k))
@@ -132,3 +132,67 @@ def test_variance_floor_stops_a_regime_collapsing():
     result = hmm.fit(x, 3)
     assert (result.params.covs[:, 0, 0] >= 1e-4 * x.var() - 1e-15).all()
     assert np.isfinite(result.log_likelihood)
+
+
+def student_truth():
+    return hmm.HMMParams(
+        start=np.array([0.7, 0.3]),
+        trans=np.array([[0.985, 0.015], [0.04, 0.96]]),
+        means=np.array([[0.05], [-0.10]]),
+        covs=np.array([[[0.5]], [[4.0]]]),
+        dof=4.0,
+    )
+
+
+def test_student_density_matches_scipy():
+    from scipy import stats
+
+    x = np.array([-3.0, 0.2, 7.5])
+    got = hmm.log_emission(x, np.array([[0.5]]), np.array([[[2.0]]]), dof=5.0)[:, 0]
+    want = stats.t.logpdf(x, df=5.0, loc=0.5, scale=np.sqrt(2.0))
+    np.testing.assert_allclose(got, want, atol=1e-12)
+    cov = np.array([[2.0, 0.6], [0.6, 1.0]])
+    points = np.array([[0.3, -1.0], [4.0, 2.0]])
+    got = hmm.log_emission(points, np.array([[0.1, 0.2]]), cov[None], dof=6.0)[:, 0]
+    want = stats.multivariate_t.logpdf(points, loc=[0.1, 0.2], shape=cov, df=6.0)
+    np.testing.assert_allclose(got, want, atol=1e-10)
+
+
+def test_student_matches_brute_force():
+    params = student_truth()
+    _, x = hmm.sample(params, 9, np.random.default_rng(3))
+    log_lik, smoothed, path = brute_force(x, params)
+    assert hmm.log_likelihood(x, params) == pytest.approx(log_lik, abs=1e-10)
+    np.testing.assert_allclose(hmm.smooth_probs(x, params), smoothed, atol=1e-10)
+    np.testing.assert_array_equal(hmm.viterbi(x, params), path)
+
+
+def test_student_em_is_monotone_and_recovers_parameters():
+    truth = student_truth()
+    _, x = hmm.sample(truth, 30000, np.random.default_rng(21))
+    result = hmm.fit(x, 2, emission="student")
+    assert (np.diff(result.log_likelihoods) >= -1e-6).all()
+    fitted = result.params
+    assert fitted.dof == pytest.approx(truth.dof, abs=0.6)
+    np.testing.assert_allclose(np.sqrt(fitted.covs[:, 0, 0]), np.sqrt(truth.covs[:, 0, 0]), rtol=0.08)
+    np.testing.assert_allclose(np.diag(fitted.trans), np.diag(truth.trans), atol=0.01)
+    np.testing.assert_allclose(fitted.covariances(), fitted.covs * fitted.dof / (fitted.dof - 2))
+    assert result.log_likelihood > hmm.fit(x, 2).log_likelihood
+
+
+def test_student_regimes_flip_less_on_fat_tailed_data():
+    truth = student_truth()
+    states, x = hmm.sample(truth, 20000, np.random.default_rng(22))
+    switches = lambda path: int((np.diff(path) != 0).sum())
+    gaussian = hmm.fit(x, 2).params
+    student = hmm.fit(x, 2, emission="student").params
+    true_switches = switches(states)
+    gaussian_switches = switches(hmm.filter_probs(x, gaussian).argmax(axis=1))
+    student_switches = switches(hmm.filter_probs(x, student).argmax(axis=1))
+    assert student_switches < 0.6 * gaussian_switches
+    assert abs(student_switches - true_switches) < abs(gaussian_switches - true_switches)
+
+
+def test_unknown_emission_is_refused():
+    with pytest.raises(ValueError):
+        hmm.fit(np.zeros(10), 2, emission="laplace")

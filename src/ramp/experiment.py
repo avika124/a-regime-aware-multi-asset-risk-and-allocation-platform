@@ -28,6 +28,7 @@ def regime_model(config: dict, **overrides) -> RegimeModel:
         states=cfg["states"],
         refit_months=cfg["refit_months"],
         horizon=cfg["horizon"],
+        emission=cfg.get("emission", "gaussian"),
     )
 
 

@@ -18,13 +18,14 @@ class RegimeModel:
     """
 
     def __init__(self, series: str, first_refit: str, train_start: str | None = None,
-                 states: int = 2, refit_months: int = 12, horizon: int = 2):
+                 states: int = 2, refit_months: int = 12, horizon: int = 2, emission: str = "gaussian"):
         self.series = series
         self.first_refit = first_refit
         self.train_start = train_start
         self.states = states
         self.refit_months = refit_months
         self.horizon = horizon
+        self.emission = emission
         self._cache: dict[tuple, RegimeSignal] = {}
 
     def signal(self, data: MarketData) -> RegimeSignal:
@@ -38,6 +39,7 @@ class RegimeModel:
                 n_states=self.states,
                 horizon=self.horizon,
                 train_start=self.train_start,
+                emission=self.emission,
             )
         return self._cache[key]
 

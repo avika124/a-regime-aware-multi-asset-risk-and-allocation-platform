@@ -59,6 +59,7 @@ def walk_forward(
     n_states: int = 2,
     horizon: int = 1,
     train_start: str | pd.Timestamp | None = None,
+    emission: str = "gaussian",
 ) -> RegimeSignal:
     x = returns.loc[train_start:] if train_start is not None else returns
     dates = refit_dates(x.index, first_refit, refit_months)
@@ -66,7 +67,7 @@ def walk_forward(
     filtered, projected, state_vol, rows = [], [], [], []
     for i, date in enumerate(dates):
         train = x[x.index < date]
-        result = hmm.fit(train.to_numpy(), n_states)
+        result = hmm.fit(train.to_numpy(), n_states, emission=emission)
         params = result.params
         stop = dates[i + 1] if i + 1 < len(dates) else None
         seen = x[x.index < stop] if stop is not None else x
@@ -77,10 +78,11 @@ def walk_forward(
         projected.append(
             pd.DataFrame(hmm.predict_probs(probs[live], params.trans, horizon), index=index, columns=columns)
         )
-        vols = np.sqrt(params.covs[:, 0, 0])
+        vols = np.sqrt(params.covariances()[:, 0, 0])
         state_vol.append(pd.DataFrame(np.tile(vols, (len(index), 1)), index=index, columns=columns))
         row = {"refit": date, "train_days": len(train), "iterations": result.iterations,
-               "converged": result.converged, "log_likelihood": result.log_likelihood}
+               "converged": result.converged, "log_likelihood": result.log_likelihood,
+               "dof": params.dof if params.dof is not None else np.nan}
         for k in range(n_states):
             row[f"mean_{k}"] = params.means[k, 0]
             row[f"vol_{k}"] = vols[k]

@@ -144,7 +144,7 @@ def test_walk_forward_fits_only_on_the_past(market):
     again = walk_forward(changed, first_refit=first, refit_months=6, horizon=2)
     before = signal.filtered.index < second
     np.testing.assert_array_equal(again.filtered.to_numpy()[before], signal.filtered.to_numpy()[before])
-    np.testing.assert_array_equal(again.params.iloc[1].to_numpy(), signal.params.iloc[1].to_numpy())
+    pd.testing.assert_series_equal(again.params.iloc[1], signal.params.iloc[1])
 
 
 def test_regime_exposure_is_lower_in_turbulent_times(market):
