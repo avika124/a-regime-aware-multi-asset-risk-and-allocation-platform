@@ -4,13 +4,23 @@ Markets move between calm and turbulent periods. This project asks a practical
 question: if a model can tell which period we are in, using only data available
 on the day, does acting on it improve a portfolio after trading costs?
 
-The project is built in phases. **Phase 1, which is what this repository holds
-today, is the research core**: a point-in-time data layer, a hidden Markov model
-of market regimes written from scratch, a backtest engine with costs and
-execution lag, six baseline strategies, and the statistics needed to say whether
-one strategy really beat another.
+The project is built in phases. Two are done.
 
-## The result so far
+- **Phase 1** is the research core: a point-in-time data layer, a hidden Markov
+  model of market regimes written from scratch, a backtest engine with costs
+  and execution lag, six baseline strategies, and the statistics needed to say
+  whether one strategy really beat another.
+- **Phase 2** tries to improve on the phase 1 result and counts every attempt:
+  fat-tailed regimes, rates and credit as extra inputs, a GARCH baseline, risk
+  parity across all seven funds, Value at Risk and expected shortfall with
+  their own backtests, and overfitting statistics.
+
+**The short version.** The regime model is a real risk signal and it controls
+drawdowns. It does not beat simple volatility targeting, and after 39 backtests
+across both phases nothing I tried does. The evidence for that, and the reasons,
+are below.
+
+## Phase 1 result
 
 Study window: 3 January 2006 to 30 November 2026, 5,260 trading days. All
 numbers are after costs of 5 basis points per unit of weight traded, with every
@@ -37,7 +47,8 @@ rule, volatility targeting, earned a higher return and a higher Sharpe ratio
 with almost the same drawdown and one seventh of the trading. I report this as
 the finding. The
 section [What the regime model knows](#what-the-regime-model-knows) explains
-why, and the roadmap says what phase 2 does about it.
+why, and [Phase 2](#phase-2-trying-to-fix-it-and-counting-the-attempts) tries
+to fix it.
 
 Nothing here separates the three strategies with statistical confidence. Twenty
 years of daily data pins a Sharpe ratio down to about plus or minus 0.4:
@@ -273,16 +284,186 @@ it trades so much. The three-regime model is the most interesting variant. Its
 worst drawdown was 12.0%, the lowest of anything tested. Full numbers are in
 `results/tables/robustness.csv`.
 
+## Phase 2: trying to fix it, and counting the attempts
+
+Phase 1 named three weak points: regimes that flip on single days, a
+volatility forecast with a ceiling, and a signal built from equities alone.
+Phase 2 builds a fix for each, extends allocation to all seven funds, adds risk
+numbers with their own backtests, and adds statistics that account for how many
+things have now been tried. The settings for everything in this section
+(`phase2` in `configs/base.yaml`) were committed before any of it was run.
+
+### Better regime models
+
+- **Fat tails.** Each regime becomes a Student-t distribution instead of a
+  Gaussian, so a calm regime can absorb one large move without the model
+  switching. The degrees of freedom are estimated with everything else and
+  come out near 6.
+- **Three regimes** instead of two.
+- **Macro inputs.** Daily changes in the 10-year Treasury yield and the Baa
+  credit spread join S&P 500 returns as inputs, from 1986. Both are read with
+  a one-day publication lag.
+
+All are used the same way as in phase 1: scaling a 60/40 portfolio.
+
+| Strategy | Return | Volatility | Sharpe (95% interval) | Worst drawdown | Turnover | Cost | Invested |
+|---|---|---|---|---|---|---|---|
+| 60/40 volatility target | 7.5% | 8.1% | 0.72 (0.32 to 1.13) | -19.4% | 1.0 | 0.05% | 91% |
+| HMM regime, phase 1 | 5.9% | 7.0% | 0.61 (0.23 to 1.02) | -18.3% | 7.7 | 0.38% | 80% |
+| HMM regime, fat tails | 6.1% | 7.0% | 0.64 (0.27 to 1.04) | -17.2% | 4.4 | 0.22% | 78% |
+| HMM regime, fat tails, 3 regimes | 5.2% | 5.4% | 0.65 (0.27 to 1.06) | -12.0% | 4.7 | 0.23% | 64% |
+| HMM regime, fat tails, macro inputs | 6.5% | 7.8% | 0.62 (0.24 to 1.04) | -23.6% | 3.7 | 0.19% | 84% |
+
+![Regime probability with Gaussian and fat-tailed regimes](results/figures/phase2_regime_comparison.png)
+
+- **Fat tails cut trading by 42%** and cost from 0.38% to 0.22% a year. The
+  regime reading switched 10 times a year instead of 12, a smaller gain than I
+  expected. The Sharpe ratio rose by 0.02, with an interval of -0.04 to +0.08.
+  That is not a detectable improvement.
+- **Three regimes gave the smallest drawdown of anything in the project**,
+  12.0%, by holding 64% invested on average.
+- **Macro inputs did not help where I expected them to.** In the 2022 rate
+  shock that strategy lost 14.7%, against 12.1% for the equity-only fat-tailed
+  model. It also did worse in 2008.
+- **None of them beats the volatility target.** Fat tails minus volatility
+  target is -0.08 (interval -0.20 to +0.04).
+
+As volatility forecasts, scored as in phase 1:
+
+| Forecast | QLIKE above best | Correlation with absolute return |
+|---|---|---|
+| GARCH(1,1) | 0.000 | 0.52 |
+| Exponentially weighted average | 0.044 | 0.50 |
+| HMM, fat tails, 3 regimes | 0.093 | 0.40 |
+| Rolling 21 days | 0.101 | 0.49 |
+| HMM, Gaussian (phase 1) | 0.123 | 0.37 |
+| HMM, fat tails | 0.195 | 0.34 |
+| HMM, fat tails, macro inputs | 0.232 | 0.34 |
+| Rolling 252 days | 0.338 | 0.25 |
+| Long-run average | 0.500 | 0.02 |
+
+GARCH is the best forecast and the two-line exponentially weighted average is
+second. Fat tails made the regime model a worse volatility forecast than the
+Gaussian version. That is the cost of the fix: the large moves the model now
+shrugs off are the same moves that announce higher volatility.
+
+### Allocation across seven funds
+
+A 60/40 portfolio gets essentially all of its risk from equities. Over this
+window the equity share of its variance was 101%, because the bonds moved
+against equities and took a little risk away. Risk parity chooses weights so that every fund contributes the same share of portfolio
+risk (`ramp/portfolio/risk_parity.py`). Three versions are compared. They share
+one pipeline and differ only in the covariance forecast they are given:
+
+| Strategy | Covariance forecast | Return | Volatility | Sharpe (95% interval) | Worst drawdown | Turnover |
+|---|---|---|---|---|---|---|
+| Risk parity | Exponentially weighted, always fully invested | 6.0% | 7.2% | 0.61 (0.18 to 1.06) | -22.7% | 1.1 |
+| Risk parity, volatility target | Exponentially weighted, scaled to 6% volatility | 5.2% | 5.7% | 0.62 (0.16 to 1.09) | -15.5% | 1.6 |
+| Risk parity, regime-aware | One covariance per regime, mixed by regime probability | 4.4% | 6.2% | 0.45 (0.03 to 0.88) | -18.0% | 3.7 |
+| Risk parity, regime-aware, macro inputs | The same, from the macro regime model | 4.5% | 6.1% | 0.48 (0.05 to 0.91) | -18.2% | 4.0 |
+
+Trades are limited to 25% of the portfolio per day, and larger moves are
+spread over several days.
+
+![Risk parity: plain, volatility target and regime-aware](results/figures/phase2_risk_parity.png)
+
+**The regime-aware version is worse, and this is the one difference in the
+project that is statistically significant**: -0.17 Sharpe against the
+volatility-target version, interval -0.31 to -0.02, p = 0.03. One result at
+that level out of ten comparisons would not be strong evidence alone. The
+table below gives the mechanism. It scores each covariance forecast on how well it predicts the
+variance of an equal-weight portfolio two sessions ahead.
+
+| Covariance forecast | QLIKE above best | Correlation with absolute return |
+|---|---|---|
+| Exponentially weighted | 0.000 | 0.46 |
+| Regime-aware, fat tails, macro inputs | 0.143 | 0.30 |
+| Regime-aware, fat tails | 0.152 | 0.29 |
+| Long-run average | 0.407 | 0.05 |
+
+A covariance that can only take a few values, one per regime, describes
+current risk less well than one that moves every day.
+
+### Risk numbers and their backtests
+
+`ramp/risk/var.py` forecasts tomorrow's 99% Value at Risk (the loss that should
+be exceeded 1 day in 100) and 97.5% expected shortfall (the average loss on the
+worst 2.5% of days) with four models, each using data up to today. Three
+backtests then check the forecasts against what happened: the Kupiec test for
+how often losses exceeded VaR, the Christoffersen test for whether those days
+cluster, and a test of whether losses on the worst days matched the expected
+shortfall.
+
+Results for the 60/40 portfolio over 4,700 days, where 47 exceptions are
+expected:
+
+| Model | VaR exceptions | Right count? (p) | Independent? (p) | Tail loss / ES | ES adequate? (p) |
+|---|---|---|---|---|---|
+| Historical simulation, 500 days | 66 | 0.009 | 0.000 | 1.12 | 0.001 |
+| Normal, EWMA volatility | 104 | 0.000 | 0.036 | 1.19 | 0.000 |
+| Student-t, EWMA volatility | 77 | 0.000 | 0.002 | 1.03 | 0.085 |
+| Filtered historical simulation | 49 | 0.771 | 0.000 | 1.01 | 0.321 |
+
+A small p-value means the model fails that test.
+
+![60/40 daily losses against the filtered historical VaR](results/figures/phase2_var.png)
+
+- The normal model, still the textbook default, had more than twice the
+  promised number of exceptions.
+- **Filtered historical simulation gets both the count and the size of tail
+  losses right**: 49 exceptions against 47 expected, and losses on the worst
+  days 1% above its expected shortfall. The same holds for the risk parity
+  portfolio (47 against 47).
+- **Every model fails the independence test.** After an exception, the chance
+  of another the next day was 6% to 12% instead of 1%. Even the best model is
+  too slow in the first days of a selloff. That is a known limit of these
+  methods and the table shows it plainly.
+
+### How much of this is luck?
+
+Across both phases the project has run 39 backtests: 14 strategies and 25
+robustness variants. Try enough things and something looks good by chance, so
+`ramp/analytics/overfitting.py` implements two standard checks.
+
+**Probability of backtest overfitting: 0.59.** The history is cut into 16
+blocks. For each of the 12,870 ways to choose 8 of them, the best backtest on
+those 8 is located in the ranking on the other 8. It landed in the bottom half
+59% of the time, with an average Sharpe ratio of 0.57 against 0.66 for the
+median backtest. Picking the winner of these 39 by its backtest is no better
+than picking at random. That agrees with the overlapping intervals above: the
+differences between these strategies are mostly noise.
+
+**Deflated Sharpe ratio.** With 39 trials whose Sharpe ratios have a standard
+deviation of 0.07, luck alone would produce a best Sharpe ratio of about 0.16.
+Every trial clears that hurdle with probability 0.85 or higher. That needs
+care in reading. It says these portfolios earned a real premium for holding
+stocks and bonds over twenty years. It says nothing about whether an overlay
+adds value to its base portfolio. That question was answered by the paired
+comparisons, and the answer was no.
+
+All 14 strategies pass the look-ahead audit at three cut dates
+(`lookahead_audit.csv` and `phase2_lookahead_audit.csv`).
+
 ## What I take from this
 
-1. A simple baseline is hard to beat. Had I only compared the regime strategy
-   with 60/40 on drawdown, it would have looked like a success. The volatility
-   target is what shows it is not yet earning its complexity.
-2. The regime model detects risk and does not predict return. Any design that
-   uses it should treat it as a risk signal.
-3. The weak points are specific and each has a known remedy: thin-tailed
-   regimes that flip on single days, a volatility forecast with a ceiling, and
-   a signal built from equities alone, which is blind to a bond selloff.
+1. **A simple baseline is hard to beat.** Had I only compared the regime
+   strategy with 60/40 on drawdown, it would have looked like a success.
+   Volatility targeting is what shows it is not earning its complexity. Two
+   phases and 39 backtests did not change that.
+2. **The regime model detects risk and does not predict return.** Its real
+   use is drawdown control: the three-regime version had the smallest drawdown
+   in the project.
+3. **For forecasting risk, models that move every day beat models that switch
+   between a few states.** That held for one index (GARCH and the exponentially
+   weighted average against every HMM) and for a covariance matrix.
+4. **Fixes have costs.** Fat tails halved the trading cost and made the model
+   a worse volatility forecast.
+5. **Risk numbers need their own backtests.** The textbook normal VaR failed
+   badly. Filtered historical simulation passed on count and size and still
+   failed on clustering.
+6. **What I would run:** 60/40 or risk parity with a volatility target, risk
+   reported by filtered historical simulation, and the regime probability
+   shown as a monitoring indicator, not used as a trading signal.
 
 ## Limits
 
@@ -298,8 +479,12 @@ worst drawdown was 12.0%, the lowest of anything tested. Full numbers are in
 - Prices come from Yahoo Finance through an unofficial endpoint. They are fine
   for research. A production system would use a licensed source, and the data
   layer is written so that only `ramp/data/sources.py` would change.
-- From here on, every model change is tested on data that has already been
-  looked at. Phase 2 adds the statistics that account for that.
+- Every phase 2 model was tested on history that phase 1 had already looked
+  at. The overfitting statistics account for the number of backtests, not for
+  the ideas I considered and did not run.
+- Rates and credit data come from FRED with a one-day lag. A desk would see
+  those prices live, so the macro regime model is at a disadvantage here that
+  it would not have in practice.
 
 ## Reproduce
 
@@ -320,7 +505,7 @@ pytest
 ```
 
 The fetch needs network access to `query1.finance.yahoo.com` and
-`fred.stlouisfed.org`. The run takes about five minutes and rewrites everything
+`fred.stlouisfed.org`. The run takes about ten minutes and rewrites everything
 under `results/`. Data ends on a fixed date set in the configuration, so a
 later fetch gives the same study window. Yahoo serves adjusted prices with
 rounding noise in about the fourth decimal place, so a fresh fetch reproduces
@@ -333,13 +518,15 @@ configs/base.yaml          every number that shapes a result
 scripts/fetch_data.py      download the raw series
 scripts/run_backtest.py    run the study, write tables and figures
 src/ramp/data/             sources, on-disk store, quality checks, point-in-time panel
-src/ramp/regime/           the HMM and its walk-forward use
+src/ramp/regime/           the HMM, its walk-forward use, and GARCH
 src/ramp/backtest/         engine and look-ahead audit
-src/ramp/strategies/       baselines and the regime strategy
-src/ramp/analytics/        performance, block bootstrap, regime diagnostics
+src/ramp/portfolio/        covariance forecasts and risk parity
+src/ramp/risk/             Value at Risk, expected shortfall and their backtests
+src/ramp/strategies/       baselines, regime overlays and allocation
+src/ramp/analytics/        performance, block bootstrap, regime diagnostics, overfitting
 src/ramp/experiment.py     assembles a run from a configuration
-tests/                     61 tests
-results/                   tables and figures from the base run
+tests/                     97 tests
+results/                   tables and figures. Phase 2 files start with phase2_
 ```
 
 ## Roadmap
@@ -347,6 +534,9 @@ results/                   tables and figures from the base run
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Data layer, HMM regimes, backtest engine, baselines, bootstrap statistics | Done |
-| 2 | Better regime models (heavy-tailed regimes, rates and credit as inputs, GARCH and change-point baselines), regime-aware allocation across all seven funds with risk parity and turnover limits, Value at Risk and expected shortfall with backtests of the risk numbers, deflated Sharpe ratio and probability of backtest overfitting | Next |
-| 3 | Monitoring for data and model drift, an API, a live dashboard | Planned |
+| 2 | Fat-tailed and macro regime models, GARCH baseline, risk parity with a turnover limit, VaR and expected shortfall with backtests, deflated Sharpe ratio and probability of backtest overfitting | Done |
+| 3 | Monitoring for data and model drift, an API, a live dashboard | Next |
 | 4 | Model risk document, Docker, continuous integration | Planned |
+
+Listed for phase 2 and not built: an online change-point detector as a second
+regime baseline.
