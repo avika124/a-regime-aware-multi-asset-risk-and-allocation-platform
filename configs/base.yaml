@@ -49,3 +49,7 @@ episodes:
   Q4 2018 selloff: ["2018-09-20", "2018-12-24"]
   Covid crash: ["2020-02-19", "2020-03-23"]
   2022 rate shock: ["2022-01-03", "2022-10-14"]
+
+audit:
+  # Dates at which the look-ahead audit cuts the data and reruns every strategy.
+  cuts: ["2009-06-15", "2016-02-01", "2022-09-30"]
