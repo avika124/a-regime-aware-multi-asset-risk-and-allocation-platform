@@ -11,7 +11,7 @@ publishes daily rates on the next business day, so they have lag 1.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
@@ -43,13 +43,14 @@ class MarketData:
     prices   total return price index for each asset
     returns  simple daily return for each asset
     cash     daily return on cash, set from the bill rate known the day before
-    signals  other series strategies may read, already lagged
+    history  longer series used to fit models. Each keeps its own dates and
+             holds, on a given date, only what was known at that close
     """
 
     prices: pd.DataFrame
     returns: pd.DataFrame
     cash: pd.Series
-    signals: pd.DataFrame
+    history: dict[str, pd.Series] = field(default_factory=dict)
 
     @property
     def calendar(self) -> pd.DatetimeIndex:
@@ -70,7 +71,7 @@ class MarketData:
             prices=self.prices.loc[:end],
             returns=self.returns.loc[:end],
             cash=self.cash.loc[:end],
-            signals=self.signals.loc[:end],
+            history={name: series.loc[:end] for name, series in self.history.items()},
         )
 
 
@@ -82,14 +83,14 @@ def cash_return(rate_percent: pd.Series) -> pd.Series:
 def build(
     asset_prices: dict[str, pd.Series],
     cash_rate: pd.Series,
-    signals: dict[str, tuple[pd.Series, int]] | None = None,
+    history: dict[str, tuple[pd.Series, int]] | None = None,
     cash_lag: int = 1,
 ) -> MarketData:
     """Assemble a panel from raw series.
 
     The calendar is the set of sessions on which every asset has a price,
-    starting from the first such day. ``signals`` maps a name to a series and
-    its publication lag.
+    starting from the first such day. ``history`` maps a name to a series and
+    its publication lag in that series' own sessions.
     """
     prices = pd.DataFrame(asset_prices).dropna(how="any").sort_index()
     calendar = prices.index
@@ -99,17 +100,18 @@ def build(
     if cash.iloc[1:].isna().any():
         raise ValueError("cash rate has gaps longer than the stale limit")
     cash = cash.fillna(0.0)
-    signal_frame = pd.DataFrame(index=calendar)
-    for name, (series, lag) in (signals or {}).items():
-        signal_frame[name] = as_known(series, calendar, lag=lag)
-    return MarketData(prices=prices, returns=returns.fillna(0.0), cash=cash, signals=signal_frame)
+    known = {}
+    for name, (series, lag) in (history or {}).items():
+        if lag < 0:
+            raise ValueError("lag cannot be negative: that would read the future")
+        known[name] = series.dropna().shift(lag).dropna()
+    return MarketData(prices=prices, returns=returns.fillna(0.0), cash=cash, history=known)
 
 
-def load(config: dict) -> tuple[MarketData, dict[str, pd.Series], pd.DataFrame, pd.DataFrame]:
+def load(config: dict) -> tuple[MarketData, pd.DataFrame, pd.DataFrame]:
     """Read the store, run the quality checks and build the panel.
 
-    Returns the panel, the long-history raw series used to fit models (each
-    with lag 0), the table of quality issues and a summary table.
+    Returns the panel, the table of quality issues and a summary table.
     """
     data_cfg = config["data"]
     store = Store(data_cfg["dir"])
@@ -137,11 +139,11 @@ def load(config: dict) -> tuple[MarketData, dict[str, pd.Series], pd.DataFrame, 
         issues += quality.check_prices(name, series, max_abs_return=spec.get("max_abs_return", 0.25))
         issues += quality.check_freshness(name, series.index, end)
         rows.append(quality.summary(name, series))
-        history[name] = series
+        history[name] = (series, spec.get("lag", 0))
 
     quality.raise_on_errors(issues)
-    panel = build(raw_assets, cash_rate, cash_lag=cash_cfg.get("lag", 1))
-    return panel, history, quality.report(issues), pd.DataFrame(rows)
+    panel = build(raw_assets, cash_rate, history=history, cash_lag=cash_cfg.get("lag", 1))
+    return panel, quality.report(issues), pd.DataFrame(rows)
 
 
 def log_returns(prices: pd.Series) -> pd.Series:
