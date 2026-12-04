@@ -17,6 +17,13 @@ def config(market):
                        "inverse_vol": {"lookback": 40}, "trend": {"lookback": 100}},
         "bootstrap": {"block": 20, "reps": 200, "seed": 1},
         "episodes": {"window": [str(cal[400].date()), str(cal[450].date())]},
+        "phase2": {
+            "regime_student": {"emission": "student"},
+            "regime_macro": {"emission": "student", "features": ["RATE", "SPREAD"]},
+            "allocation": {"decay": 0.97, "target_vol": 0.04, "max_trade": 0.25, "prior_days": 252},
+            "risk": {"portfolios": ["60/40", "Risk parity"], "window": 150, "decay": 0.94, "dof": 5},
+            "overfitting": {"blocks": 6},
+        },
     }
 
 
@@ -52,8 +59,8 @@ def test_tables(run):
 
 
 def test_robustness_reports_every_variant(run):
-    table = experiment.robustness(run)
-    assert len(table) == 28
+    table, returns = experiment.robustness(run)
+    assert len(table) == 28 and returns.shape[1] == 25
     base = table[table["change"] == "Base run"].set_index("strategy")
     free = table[(table["change"] == "Cost per unit traded") & (table["value"] == "0 bps")].set_index("strategy")
     assert (free["annual_return"] >= base["annual_return"]).all()
@@ -74,3 +81,44 @@ def test_figures_are_written(run, market, config, tmp_path):
     plots.exposures(invested, colors, config["episodes"], tmp_path / "c.png")
     plots.sharpe_intervals(experiment.sharpe_tables(run)[0], tmp_path / "d.png")
     assert all((tmp_path / f"{n}.png").stat().st_size > 10_000 for n in "abcd")
+
+
+@pytest.fixture(scope="module")
+def phase2(run):
+    return experiment.run_phase2(run)
+
+
+def test_phase2_strategies_run_and_pass_the_audit(run, phase2, market):
+    assert len(phase2.results) == 7
+    for result in phase2.results.values():
+        assert result.returns.index.equals(run.returns.index)
+    table = experiment.phase2_audit(run, phase2, [market.calendar[500], market.calendar[700]])
+    assert table["passed"].all() and len(table) == 14
+
+
+def test_macro_inputs_respect_the_publication_lag(run, phase2, market):
+    frame = phase2.models["macro"].inputs(market)
+    assert list(frame.columns) == ["INDEX", "RATE", "SPREAD"]
+    day = frame.index[100]
+    sessions = market.history["INDEX"].index
+    raw = market.history["RATE"]
+    # History is stored as known, so the value dated on a day is the level
+    # published for the day before. The feature is the change in that.
+    previous = sessions[sessions.get_loc(day) - 1]
+    assert frame.loc[day, "RATE"] == pytest.approx(raw.loc[day] - raw.loc[previous])
+
+
+def test_phase2_tables(run, phase2):
+    performance, differences = experiment.phase2_performance(run, phase2)
+    assert len(performance) == 14 and len(differences) == 7
+    tables = experiment.phase2_regimes(run, phase2)
+    scores = tables["phase2_volatility_forecast_scores"]
+    assert {"GARCH(1,1)", "HMM, fat tails", "EWMA"} <= set(scores["forecast"])
+    assert tables["phase2_regime_persistence"]["model"].nunique() == 4
+    risk_table, models = experiment.risk_backtests(run, phase2)
+    assert len(risk_table) == 8 and set(models) == {"60/40", "Risk parity"}
+    _, variant_returns = experiment.robustness(run)
+    deflated, summary = experiment.overfitting_tables(run, phase2, variant_returns)
+    assert len(deflated) == 39 and summary["trials"].iloc[0] == 39
+    assert 0 <= summary["probability_of_overfitting"].iloc[0] <= 1
+    assert len(experiment.phase2_episodes(run, phase2)) == 14

@@ -162,3 +162,41 @@ def sharpe_intervals(table: pd.DataFrame, path: Path) -> None:
     axis.set_ylim(-0.6, len(table) - 0.4)
     axis.set_title("Sharpe ratio after costs, with 95% block bootstrap interval")
     _save(figure, path)
+
+
+def regime_comparison(turbulent: dict[str, pd.Series], episodes: dict, path: Path) -> None:
+    """Filtered probability of the most turbulent regime, one panel per model."""
+    _style()
+    figure, axes = plt.subplots(len(turbulent), 1, figsize=(9.5, 2.2 * len(turbulent)), sharex=True, sharey=True,
+                                gridspec_kw={"hspace": 0.32})
+    for axis, (name, values) in zip(np.atleast_1d(axes), turbulent.items()):
+        switches = int((values.gt(0.5).astype(int).diff().abs() > 0).sum())
+        years = len(values) / 252
+        axis.fill_between(values.index, 0, values, color=BLUE, alpha=0.18, lw=0)
+        axis.plot(values.index, values, color=BLUE, lw=0.7)
+        axis.set_ylim(0, 1)
+        axis.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        axis.set_title(f"{name}: probability of the turbulent regime ({switches / years:.0f} switches a year)")
+        _shade(axis, episodes)
+        _years(axis)
+    _save(figure, path)
+
+
+def var_chart(returns: pd.Series, var_99: pd.Series, label: str, path: Path) -> None:
+    """Daily losses against the 99% VaR forecast, with exceptions marked."""
+    _style()
+    index = returns.index.intersection(var_99.index)
+    loss = -returns.loc[index]
+    limit = var_99.loc[index]
+    beyond = loss > limit
+    figure, axis = plt.subplots(figsize=(9.5, 3.8))
+    axis.vlines(loss.index, 0, loss.clip(lower=0), color="#b8b8b8", lw=0.5, label="Daily loss")
+    axis.plot(limit.index, limit, color=BLUE, lw=1.1, label="99% VaR forecast made the day before")
+    axis.scatter(loss.index[beyond], loss[beyond], s=20, color="#dc3c3d", edgecolor=SURFACE, linewidth=0.8,
+                 zorder=3, label=f"Loss beyond VaR ({int(beyond.sum())} days, {len(loss) * 0.01:.0f} expected)")
+    axis.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    axis.set_ylim(bottom=0)
+    axis.set_title(label)
+    axis.legend(loc="upper right", fontsize=9)
+    _years(axis)
+    _save(figure, path)

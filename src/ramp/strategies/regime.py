@@ -18,7 +18,8 @@ class RegimeModel:
     """
 
     def __init__(self, series: str, first_refit: str, train_start: str | None = None,
-                 states: int = 2, refit_months: int = 12, horizon: int = 2, emission: str = "gaussian"):
+                 states: int = 2, refit_months: int = 12, horizon: int = 2, emission: str = "gaussian",
+                 features: tuple[str, ...] = ()):
         self.series = series
         self.first_refit = first_refit
         self.train_start = train_start
@@ -26,14 +27,32 @@ class RegimeModel:
         self.refit_months = refit_months
         self.horizon = horizon
         self.emission = emission
+        self.features = tuple(features)
         self._cache: dict[tuple, RegimeSignal] = {}
 
-    def signal(self, data: MarketData) -> RegimeSignal:
+    def inputs(self, data: MarketData) -> pd.Series | pd.DataFrame:
+        """What the model is fitted on.
+
+        Always the log return of the main series. Each extra feature is the
+        daily change in another history series, read on the main series'
+        sessions as it was known at that close.
+        """
         prices = data.history[self.series]
-        key = (len(prices), prices.index[0], prices.index[-1])
+        returns = log_returns(prices)
+        if not self.features:
+            return returns
+        frame = pd.DataFrame({self.series: returns})
+        for name in self.features:
+            level = data.history[name].reindex(prices.index, method="ffill")
+            frame[name] = level.diff()
+        return frame.dropna()
+
+    def signal(self, data: MarketData) -> RegimeSignal:
+        used = [data.history[name] for name in (self.series, *self.features)]
+        key = tuple((len(s), s.index[0], s.index[-1]) for s in used)
         if key not in self._cache:
             self._cache[key] = walk_forward(
-                log_returns(prices),
+                self.inputs(data),
                 first_refit=self.first_refit,
                 refit_months=self.refit_months,
                 n_states=self.states,

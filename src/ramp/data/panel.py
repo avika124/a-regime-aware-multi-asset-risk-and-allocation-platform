@@ -135,9 +135,13 @@ def load(config: dict) -> tuple[MarketData, pd.DataFrame, pd.DataFrame]:
 
     history = {}
     for name, spec in data_cfg.get("history", {}).items():
-        series = store.load(name)[spec.get("column", "close")]
-        issues += quality.check_prices(name, series, max_abs_return=spec.get("max_abs_return", 0.25))
-        issues += quality.check_freshness(name, series.index, end)
+        if spec.get("kind", "price") == "rate":
+            series = store.load(name)["value"]
+            issues += quality.check_rate(name, series)
+        else:
+            series = store.load(name)[spec.get("column", "close")]
+            issues += quality.check_prices(name, series, max_abs_return=spec.get("max_abs_return", 0.25))
+        issues += quality.check_freshness(name, series.dropna().index, end)
         rows.append(quality.summary(name, series))
         history[name] = (series, spec.get("lag", 0))
 

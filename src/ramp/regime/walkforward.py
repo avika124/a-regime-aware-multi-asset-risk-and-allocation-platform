@@ -53,7 +53,7 @@ def refit_dates(index: pd.DatetimeIndex, first: str | pd.Timestamp, months: int 
 
 
 def walk_forward(
-    returns: pd.Series,
+    features: pd.Series | pd.DataFrame,
     first_refit: str | pd.Timestamp,
     refit_months: int = 12,
     n_states: int = 2,
@@ -61,30 +61,41 @@ def walk_forward(
     train_start: str | pd.Timestamp | None = None,
     emission: str = "gaussian",
 ) -> RegimeSignal:
-    x = returns.loc[train_start:] if train_start is not None else returns
+    """Fit and filter on a schedule.
+
+    ``features`` is one series or a table of several. With several, each is
+    divided by its standard deviation over the training window before
+    fitting, so no feature dominates because of its units. The first column
+    is the one whose regime volatilities are reported, and regimes are
+    ordered from calm to turbulent across all features together.
+    """
+    frame = features.to_frame() if isinstance(features, pd.Series) else features
+    x = frame.loc[train_start:] if train_start is not None else frame
+    several = x.shape[1] > 1
     dates = refit_dates(x.index, first_refit, refit_months)
     columns = [f"regime_{k}" for k in range(n_states)]
     filtered, projected, state_vol, rows = [], [], [], []
     for i, date in enumerate(dates):
         train = x[x.index < date]
-        result = hmm.fit(train.to_numpy(), n_states, emission=emission)
+        scale = train.std().to_numpy() if several else np.ones(1)
+        result = hmm.fit(train.to_numpy() / scale, n_states, emission=emission)
         params = result.params
         stop = dates[i + 1] if i + 1 < len(dates) else None
         seen = x[x.index < stop] if stop is not None else x
-        probs = hmm.filter_probs(seen.to_numpy(), params)
+        probs = hmm.filter_probs(seen.to_numpy() / scale, params)
         live = seen.index >= date
         index = seen.index[live]
         filtered.append(pd.DataFrame(probs[live], index=index, columns=columns))
         projected.append(
             pd.DataFrame(hmm.predict_probs(probs[live], params.trans, horizon), index=index, columns=columns)
         )
-        vols = np.sqrt(params.covariances()[:, 0, 0])
+        vols = np.sqrt(params.covariances()[:, 0, 0]) * scale[0]
         state_vol.append(pd.DataFrame(np.tile(vols, (len(index), 1)), index=index, columns=columns))
         row = {"refit": date, "train_days": len(train), "iterations": result.iterations,
                "converged": result.converged, "log_likelihood": result.log_likelihood,
                "dof": params.dof if params.dof is not None else np.nan}
         for k in range(n_states):
-            row[f"mean_{k}"] = params.means[k, 0]
+            row[f"mean_{k}"] = params.means[k, 0] * scale[0]
             row[f"vol_{k}"] = vols[k]
             row[f"stay_{k}"] = params.trans[k, k]
         rows.append(row)

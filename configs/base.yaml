@@ -16,6 +16,9 @@ data:
   history:
     # Long price history used only to fit the regime model.
     SPX: {source: yahoo, symbol: "^GSPC", column: close}
+    # Published the next business day, so each is read with a one-day lag.
+    DGS10: {source: fred, symbol: DGS10, kind: rate, lag: 1}     # 10-year Treasury yield
+    BAA10Y: {source: fred, symbol: BAA10Y, kind: rate, lag: 1}   # Baa credit spread over Treasuries
 
 backtest:
   start: "2006-01-03"
@@ -53,3 +56,19 @@ episodes:
 audit:
   # Dates at which the look-ahead audit cuts the data and reruns every strategy.
   cuts: ["2009-06-15", "2016-02-01", "2022-09-30"]
+
+# Phase 2. Fixed before any of these strategies were run.
+phase2:
+  regime_student: {emission: student}
+  regime_macro: {emission: student, features: [DGS10, BAA10Y], train_start: "1986-03-01"}
+  allocation:
+    decay: 0.97          # EWMA covariance
+    target_vol: 0.06     # risk parity in these funds runs near 6 to 7%
+    max_trade: 0.25      # most weight that may change hands in one day
+    prior_days: 252      # weight of the prior on each regime's covariance
+  risk:
+    portfolios: ["60/40", "Risk parity"]
+    window: 500
+    decay: 0.94
+    dof: 5
+  overfitting: {blocks: 16}
