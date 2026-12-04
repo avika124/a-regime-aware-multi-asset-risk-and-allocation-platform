@@ -1,0 +1,22 @@
+strategy,cut,decisions,max_difference,passed
+US equities,2009-06-15,1,0,True
+US equities,2016-02-01,1,0,True
+US equities,2022-09-30,1,0,True
+60/40,2009-06-15,56,0,True
+60/40,2016-02-01,136,0,True
+60/40,2022-09-30,215,0,True
+Equal weight,2009-06-15,56,0,True
+Equal weight,2016-02-01,136,0,True
+Equal weight,2022-09-30,215,0,True
+Inverse volatility,2009-06-15,52,0,True
+Inverse volatility,2016-02-01,132,0,True
+Inverse volatility,2022-09-30,211,0,True
+Trend following,2009-06-15,45,0,True
+Trend following,2016-02-01,125,0,True
+Trend following,2022-09-30,204,0,True
+60/40 volatility target,2009-06-15,1089,0,True
+60/40 volatility target,2016-02-01,2758,0,True
+60/40 volatility target,2022-09-30,4437,0,True
+60/40 HMM regime,2009-06-15,1120,0,True
+60/40 HMM regime,2016-02-01,2789,0,True
+60/40 HMM regime,2022-09-30,4468,0,True

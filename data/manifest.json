@@ -1,0 +1,83 @@
+{
+  "DTB3": {
+    "fetched_at": "2026-12-04T16:42:48Z",
+    "first": "1954-01-04",
+    "last": "2026-11-30",
+    "rows": 19021,
+    "sha256": "405c43cde5cb1f626c013ad4d77a3df1767b3f9df7820e1a47438fd1c34e01a7",
+    "source": "fred",
+    "symbol": "DTB3"
+  },
+  "EFA": {
+    "fetched_at": "2026-12-04T16:42:41Z",
+    "first": "2001-08-27",
+    "last": "2026-11-30",
+    "rows": 6352,
+    "sha256": "9e377ed53fdfdf2be974fd417ae13ca001202558a3bf833a3d0c6fde40b276f5",
+    "source": "yahoo",
+    "symbol": "EFA"
+  },
+  "GLD": {
+    "fetched_at": "2026-12-04T16:42:44Z",
+    "first": "2004-11-18",
+    "last": "2026-11-30",
+    "rows": 5542,
+    "sha256": "65627daea6975af88f5096ad034cd32f518d937486c47048ea0359f97c915a95",
+    "source": "yahoo",
+    "symbol": "GLD"
+  },
+  "IEF": {
+    "fetched_at": "2026-12-04T16:42:42Z",
+    "first": "2002-07-30",
+    "last": "2026-11-30",
+    "rows": 6124,
+    "sha256": "a74a918e1115d779cc59f30e4d9e30f74c8dcef03352e3b8236c3d8b448bb290",
+    "source": "yahoo",
+    "symbol": "IEF"
+  },
+  "LQD": {
+    "fetched_at": "2026-12-04T16:42:43Z",
+    "first": "2002-07-30",
+    "last": "2026-11-30",
+    "rows": 6124,
+    "sha256": "a18590c2e66fc886ae8c080ae0fc8fc4e30453b5a7b337d4fe31bb8d86f74566",
+    "source": "yahoo",
+    "symbol": "LQD"
+  },
+  "SPX": {
+    "fetched_at": "2026-12-04T16:42:47Z",
+    "first": "1927-12-30",
+    "last": "2026-11-30",
+    "rows": 24846,
+    "sha256": "45214d7fbf970f9cda6543f13372eb19808ab775140b1b19d92426ec138eb4fe",
+    "source": "yahoo",
+    "symbol": "^GSPC"
+  },
+  "SPY": {
+    "fetched_at": "2026-12-04T16:42:40Z",
+    "first": "1993-01-29",
+    "last": "2026-11-30",
+    "rows": 8517,
+    "sha256": "f334bcc0201aaa14f2f68f20b40c5a26d0bf3ffb9ddc486c91b7d0d73811ebc6",
+    "source": "yahoo",
+    "symbol": "SPY"
+  },
+  "TLT": {
+    "fetched_at": "2026-12-04T16:42:43Z",
+    "first": "2002-07-30",
+    "last": "2026-11-30",
+    "rows": 6124,
+    "sha256": "602e4ba61a2d473ee896bc81a205446180eb6dd7aa6a692a98e3f6cada9a68d4",
+    "source": "yahoo",
+    "symbol": "TLT"
+  },
+  "VNQ": {
+    "fetched_at": "2026-12-04T16:42:45Z",
+    "first": "2004-09-29",
+    "last": "2026-11-30",
+    "rows": 5578,
+    "sha256": "3d9dee25d2ee3fdf3a0b44afb632c3ea2d600755994b1f6160e08e03a828257b",
+    "source": "yahoo",
+    "symbol": "VNQ"
+  }
+}
