@@ -197,6 +197,6 @@ def var_chart(returns: pd.Series, var_99: pd.Series, label: str, path: Path) -> 
     axis.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     axis.set_ylim(bottom=0)
     axis.set_title(label)
-    axis.legend(loc="upper right", fontsize=9)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.36, 1.0), fontsize=9)
     _years(axis)
     _save(figure, path)

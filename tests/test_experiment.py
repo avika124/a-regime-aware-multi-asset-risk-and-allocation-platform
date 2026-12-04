@@ -122,3 +122,5 @@ def test_phase2_tables(run, phase2):
     assert len(deflated) == 39 and summary["trials"].iloc[0] == 39
     assert 0 <= summary["probability_of_overfitting"].iloc[0] <= 1
     assert len(experiment.phase2_episodes(run, phase2)) == 14
+    scores = experiment.covariance_forecast_scores(run, phase2)
+    assert set(scores["forecast"]) == {"EWMA", "Regime, fat tails", "Regime, fat tails, macro inputs", "Long-run average"}

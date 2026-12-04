@@ -30,6 +30,7 @@ def phase2(run, config, tables: Path, figures: Path, variant_returns, audit: boo
     write(experiment.phase2_episodes(run, second), tables / "phase2_episodes.csv")
     for name, table in experiment.phase2_regimes(run, second).items():
         write(table, tables / f"{name}.csv")
+    write(experiment.covariance_forecast_scores(run, second), tables / "phase2_covariance_forecast_scores.csv")
     risk_table, risk_models = experiment.risk_backtests(run, second)
     write(risk_table, tables / "phase2_risk_backtests.csv")
     if variant_returns is not None:

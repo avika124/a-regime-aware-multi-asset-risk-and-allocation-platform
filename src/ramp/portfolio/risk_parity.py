@@ -3,7 +3,7 @@
 A portfolio's variance splits into one piece per asset:
 ``w_i * (cov @ w)_i``. Risk parity picks long-only weights that make every
 piece the same size, so no single asset dominates the risk. A 60/40
-portfolio, by contrast, gets around 90% of its risk from equities.
+portfolio, by contrast, gets nearly all of its risk from equities.
 """
 
 from __future__ import annotations

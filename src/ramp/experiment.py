@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import numpy as np
 import pandas as pd
 
 from ramp.analytics import bootstrap, metrics, regimes
@@ -314,3 +315,30 @@ def phase2_episodes(run: Run, phase2: Phase2) -> pd.DataFrame:
     windows = {name: tuple(span) for name, span in run.config["episodes"].items()}
     results = {**run.results, **phase2.results}
     return metrics.episode_table({name: r.returns for name, r in results.items()}, windows)
+
+
+def covariance_forecast_scores(run: Run, phase2: Phase2) -> pd.DataFrame:
+    """How well each covariance forecast predicts portfolio risk.
+
+    Each forecast is turned into a variance forecast for an equal-weight
+    portfolio of all assets and scored against that portfolio's squared
+    return ``horizon`` sessions later.
+    """
+    config, data = run.config, run.data
+    alloc = config["phase2"]["allocation"]
+    horizon = config["regime"]["horizon"]
+    sources = {
+        "EWMA": EwmaCovariance(alloc["decay"]),
+        "Regime, fat tails": RegimeCovariance(phase2.models["student"], alloc["prior_days"]),
+        "Regime, fat tails, macro inputs": RegimeCovariance(phase2.models["macro"], alloc["prior_days"]),
+    }
+    weights = np.full(len(data.assets), 1.0 / len(data.assets))
+    portfolio = data.returns.iloc[1:] @ weights
+    columns = {}
+    for name, source in sources.items():
+        index, cov = source.forecast(data)
+        columns[name] = pd.Series(np.einsum("i,tij,j->t", weights, cov, weights), index=index)
+    frame = pd.DataFrame(columns)
+    frame["Long-run average"] = portfolio.pow(2).expanding(min_periods=126).mean()
+    frame["target"] = portfolio.pow(2).shift(-horizon)
+    return regimes.forecast_scores(frame.dropna(), config["backtest"]["start"], config["backtest"]["end"])
