@@ -8,6 +8,8 @@ made at the close of that day. The engine then
      Wednesday's return,
   2. lets weights drift with prices between trades,
   3. skips a trade when the weight that would change hands is inside ``band``,
+     and with ``max_trade`` set moves only part of the way when a trade
+     would be larger than that,
   4. charges ``cost_bps`` on every unit of weight traded,
   5. pays the cash rate on whatever is not invested.
 
@@ -69,6 +71,7 @@ def run_backtest(
     cost_bps: float = 5.0,
     lag: int = 1,
     band: float = 0.0,
+    max_trade: float | None = None,
 ) -> BacktestResult:
     if lag < 0:
         raise ValueError("lag cannot be negative: that would trade on the future")
@@ -108,6 +111,10 @@ def run_backtest(
             goal = target[order[t]]
             size = float(np.abs(goal - w).sum())
             if not invested or size > band:
+                if invested and max_trade is not None and size > max_trade:
+                    # Too big for one day: go part of the way toward the goal.
+                    goal = w + (goal - w) * (max_trade / size)
+                    size = max_trade
                 cost = size * cost_rate
                 w = goal.copy()
                 w_cash = 1.0 - goal.sum()

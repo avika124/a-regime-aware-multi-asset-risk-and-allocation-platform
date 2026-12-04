@@ -58,6 +58,7 @@ def run_strategy(strategy: Strategy, data: MarketData, config: dict, **overrides
         cost_bps=cfg["cost_bps"],
         lag=cfg["lag"],
         band=cfg.get("band", strategy.band),
+        max_trade=cfg.get("max_trade", strategy.max_trade),
     )
     if result.returns.index[0] > pd.Timestamp(cfg["start"]):
         raise ValueError(f"{strategy.name} is not invested by {cfg['start']}")

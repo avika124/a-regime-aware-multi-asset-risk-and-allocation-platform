@@ -15,12 +15,14 @@ class Strategy:
     up to the close of ``t`` and nothing later. Weights are fractions of the
     portfolio. Whatever they leave over is held in cash.
 
-    ``band`` is passed to the engine: a trade smaller than this much total
-    weight is skipped.
+    ``band`` and ``max_trade`` are passed to the engine: a trade smaller than
+    ``band`` of total weight is skipped, and one larger than ``max_trade`` is
+    spread over several days.
     """
 
     name: str = "strategy"
     band: float = 0.0
+    max_trade: float | None = None
 
     def targets(self, data: MarketData) -> pd.DataFrame:
         raise NotImplementedError
