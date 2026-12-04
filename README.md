@@ -322,8 +322,9 @@ pytest
 The fetch needs network access to `query1.finance.yahoo.com` and
 `fred.stlouisfed.org`. The run takes about five minutes and rewrites everything
 under `results/`. Data ends on a fixed date set in the configuration, so a
-later fetch gives the same study window. Small differences can appear if the
-vendor revises its adjusted prices.
+later fetch gives the same study window. Yahoo serves adjusted prices with
+rounding noise in about the fourth decimal place, so a fresh fetch reproduces
+the tables to four decimal places, not to the last digit.
 
 ## Layout
 
